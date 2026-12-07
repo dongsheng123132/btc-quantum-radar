@@ -2,6 +2,142 @@ import { inspectBitcoinTarget } from './core/exposure-engine.mjs';
 
 const $ = (sel) => document.querySelector(sel);
 
+const I18N = {
+  zh: {
+    brandName: 'BTC 量子雷达',
+    backHome: '← web3.hequbing.com',
+    navInspect: '地址体检',
+    navCanary: '金丝雀监控',
+    navQuiz: '6 题自测',
+    navMilestones: '里程碑与防骗',
+    navEcosystem: '配套工具与咨询',
+    themePaper: '浅色',
+    themeDark: '深色',
+    heroStrip1: 'APACHE-2.0 开源',
+    heroStrip2: '零私钥 · 零签名',
+    heroStrip3: '纯前端直连公开节点',
+    heroPrefix: '链上已有约',
+    heroSuffix: 'BTC 的公钥处于暴露状态',
+    heroDesc1: '约占流通总量的',
+    heroDesc2: '。这不是对 Q-Day 日期的预测，而是已经写入比特币区块链的密码学事实——一旦未来具备容错能力的量子计算机（CRQC）落地，已暴露公钥的输出将失去哈希缓冲窗口。',
+    heroCtaInspect: '立即检测你的 BTC 地址 →',
+    heroCtaCanary: '查看确认块金丝雀日志',
+    heroByline: '由 贺去病（hequbing.com）开源维护',
+    barTitle: '全网已暴露公钥结构拆解（去重口径）',
+    sec1Title: '免私钥 BTC 地址公钥暴露体检',
+    sourceLabel: '只读节点',
+    safetyTag: 'READ-ONLY',
+    safetyBody: '绝不索取私钥、助记词、签名或钱包连接，并主动拦截 xpub/ypub/zpub。地址解码与公钥哈希核验完全在浏览器本地执行，仅直连你选定的公开 Esplora 只读接口（按 F12 Network 可自行验证，本站无后端收集）。',
+    inspectBtn: '开始检测',
+    sampleLabel: '主网实测样本：',
+    sec2Title: '高敏金丝雀监控与确认块异动日志',
+    sec2Desc: '不轮询海量地址，而是由开源扫描器按确认块拉取 /block/:hash/raw 原始区块二进制，在内存中对 txid:vout 集合做 O(1) 匹配，并记录 height + blockHash + prevBlockHash 处理重组回滚。任何命中按「链上事实 / 异常等级 / 可能解释」三段披露，绝不武断归因。',
+    eventsTitle: '确认块异动事件流',
+    watchlistTitle: '盯盘清单（Puzzle 高位 + 2009 P2PK）',
+    thTarget: '标的',
+    thGroup: '分组',
+    thBal: '余额 (BTC)',
+    thAction: '操作',
+    sec3Title: 'Q-Day 持仓卫生 6 题自测',
+    sec3Sub: '浏览器本地打分 · 零数据上传',
+    quizGradeLabel: '当前持仓抗量子卫生评级',
+    copyTextBtn: '复制文字战报',
+    downloadPngBtn: '下载 PNG 分享卡',
+    sec4Title: '可验证量子里程碑 & 抗量子骗局红线',
+    milestonesCardTitle: '可验证里程碑（不押 Q-Day 倒计时）',
+    scamCardTitle: '高发「抗量子骗局」识别红线',
+    sec5Title: '开源全家桶、本地 CLI 复验与只读技术咨询',
+    cliCardTitle: '零依赖单源码：用本地 Node 20+ 独立复验',
+    cliDesc: '本页面调用的 public/core/*.mjs 与命令行脚本完全同源且零 npm 依赖。不信任任何网页时，可直接克隆仓库在本地终端核验你的地址：',
+    contactTitle: '联系作者 · 贺去病',
+    contactDesc: '需要多链资产只读体检、冷热钱包迁移架构建议或正式委托链上分析？严守「零托管、零接触私钥、零兑换撮合」合规红线，沟通请勿发送任何私钥或助记词。',
+  },
+  en: {
+    brandName: 'BTC Quantum Radar',
+    backHome: '← web3.hequbing.com',
+    navInspect: 'Inspector',
+    navCanary: 'Canaries',
+    navQuiz: '6-Q Check',
+    navMilestones: 'Milestones',
+    navEcosystem: 'Suite & Contact',
+    themePaper: 'Light',
+    themeDark: 'Dark',
+    heroStrip1: 'APACHE-2.0 OPEN SOURCE',
+    heroStrip2: 'ZERO PRIVATE KEYS',
+    heroStrip3: 'CLIENT-SIDE READ-ONLY',
+    heroPrefix: 'Roughly',
+    heroSuffix: 'BTC already have exposed public keys on-chain',
+    heroDesc1: 'About',
+    heroDesc2: ' of circulating supply. This is not a Q-Day prediction—it is an on-chain cryptographic fact. If a fault-tolerant CRQC arrives, outputs with exposed public keys lose their hash-protection window.',
+    heroCtaInspect: 'Inspect Your BTC Address →',
+    heroCtaCanary: 'View Canary Block Log',
+    heroByline: 'Open-sourced & maintained by He Qubing (hequbing.com)',
+    barTitle: 'Network-Wide Exposed Public-Key Breakdown (Deduplicated)',
+    sec1Title: 'Zero-Key BTC Public-Key Exposure Inspector',
+    sourceLabel: 'Read-only API',
+    safetyTag: 'READ-ONLY',
+    safetyBody: 'Never asks for private keys, seed phrases, signatures, or wallet connections, and actively rejects xpub/ypub/zpub. Address decoding and hash verification run 100% locally in your browser against your selected Esplora endpoint.',
+    inspectBtn: 'Inspect',
+    sampleLabel: 'Live Mainnet Samples:',
+    sec2Title: 'Quantum Canary Watchlist & Confirmed Block Log',
+    sec2Desc: 'Instead of polling thousands of addresses, our open-source scanner fetches each confirmed block via /block/:hash/raw and matches txid:vout inputs in O(1) memory with reorg rollback tracking. Hits report Objective Fact, Anomaly Level, and Possible Explanations.',
+    eventsTitle: 'Confirmed Block Event Stream',
+    watchlistTitle: 'Monitored Targets (High-Bit Puzzles + 2009 P2PK)',
+    thTarget: 'Target',
+    thGroup: 'Group',
+    thBal: 'Balance (BTC)',
+    thAction: 'Action',
+    sec3Title: '6-Question Quantum Hygiene Self-Check',
+    sec3Sub: '100% Client-Side · Zero Data Uploaded',
+    quizGradeLabel: 'Your Current Quantum Hygiene Grade',
+    copyTextBtn: 'Copy Text Summary',
+    downloadPngBtn: 'Download PNG Card',
+    sec4Title: 'Verifiable Milestones & Anti-Scam Red Lines',
+    milestonesCardTitle: 'Verifiable Milestones (No Arbitrary Countdown)',
+    scamCardTitle: 'Active Quantum-Scam Red Flags',
+    sec5Title: 'Open-Source Suite, Local CLI & Read-Only Consulting',
+    cliCardTitle: 'Zero-Dependency Single Source: Verify Locally in Node 20+',
+    cliDesc: 'This web app and our Node CLI execute the exact same public/core/*.mjs modules with zero npm dependencies:',
+    contactTitle: 'Author & Read-Only Consulting',
+    contactDesc: 'Need read-only multi-chain diagnostics, wallet migration architecture, or formal read-only analysis? Strictly non-custodial, zero private-key contact, zero brokerage.',
+  },
+};
+
+let currentLang = 'zh';
+
+function applyI18n(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  const dict = I18N[lang] || I18N.zh;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  $('#lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+  updateThemeButtonLabel();
+}
+
+function updateThemeButtonLabel() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const dict = I18N[currentLang] || I18N.zh;
+  $('#theme-toggle').textContent = isDark ? dict.themePaper : dict.themeDark;
+}
+
+function initControls() {
+  $('#lang-toggle').addEventListener('click', () => {
+    applyI18n(currentLang === 'zh' ? 'en' : 'zh');
+  });
+  $('#theme-toggle').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    updateThemeButtonLabel();
+  });
+}
+
 const formatBtc = (sats) => {
   if (typeof sats !== 'number' || Number.isNaN(sats)) return '未知';
   return `${(sats / 1e8).toFixed(8).replace(/\.?0+$/, '') || '0'} BTC`;
@@ -44,9 +180,9 @@ async function loadNetworkSnapshot() {
       taproot_p2tr: 'bar-seg-p2tr',
     };
     const colorMap = {
-      address_reuse: '#ef4444',
-      legacy_p2pk: '#f7931a',
-      taproot_p2tr: '#f59e0b',
+      address_reuse: '#9f2d22',
+      legacy_p2pk: '#9b744c',
+      taproot_p2tr: '#193e35',
     };
 
     bar.innerHTML = '';
@@ -62,7 +198,7 @@ async function loadNetworkSnapshot() {
       card.className = 'breakdown-item';
       card.innerHTML = `
         <div class="breakdown-top">
-          <span><span class="swatch" style="background:${colorMap[item.id] || '#f59e0b'}"></span>${escapeHtml(item.shortLabel)}</span>
+          <span><span class="swatch" style="background:${colorMap[item.id] || '#d97706'}"></span>${escapeHtml(item.shortLabel)}</span>
           <span class="mono">${escapeHtml(item.shareOfExposedPct)}%</span>
         </div>
         <div class="breakdown-btc">${formatInt(item.btc)} BTC</div>
@@ -86,21 +222,21 @@ async function loadCanaryData() {
       const watch = await watchRes.json();
       const entries = watch.entries || [];
       const totalOutpoints = entries.reduce((acc, e) => acc + (e.outpoints?.length || 0), 0);
-      $('#watchlist-count-tag').textContent = `${entries.length} 标的 · ${totalOutpoints} 个 outpoint`;
+      $('#watchlist-count-tag').textContent = `${entries.length} 标的 · ${totalOutpoints} outpoints`;
       const tbody = $('#watchlist-tbody');
       tbody.innerHTML = '';
       for (const entry of entries) {
         const inspectTarget = entry.address || entry.outpoints?.[0] || '';
-        const groupLabel = entry.group === 'bitcoin_puzzle' ? 'Puzzle 赏金' : '创世 P2PK';
+        const groupLabel = entry.group === 'bitcoin_puzzle' ? 'Puzzle' : '2009 P2PK';
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>
             <div><strong>${escapeHtml(entry.label)}</strong></div>
-            <div class="mono muted small">${escapeHtml(shortHash(inspectTarget, 14, 8))}</div>
+            <div class="mono muted tiny">${escapeHtml(shortHash(inspectTarget, 14, 8))}</div>
           </td>
           <td><span class="group-tag">${escapeHtml(groupLabel)}</span></td>
           <td class="mono">${escapeHtml(entry.approxBalanceBtc)}</td>
-          <td><button type="button" class="btn-mini" data-inspect="${escapeHtml(inspectTarget)}">立即体检</button></td>
+          <td><button type="button" class="btn-mini" data-inspect="${escapeHtml(inspectTarget)}">体检</button></td>
         `;
         tbody.appendChild(tr);
       }
@@ -122,18 +258,18 @@ async function loadCanaryData() {
       } else {
         $('#canary-cursor-badge').textContent = '等待首次确认块扫描';
       }
-      $('#canary-stats-line').textContent = `累计扫描 ${formatInt(state.blocksScannedTotal || 0)} 块 · 规则 ${state.ruleVersion || 'v1.0'}`;
+      $('#canary-stats-line').textContent = `已扫 ${formatInt(state.blocksScannedTotal || 0)} 块 · 规则 ${state.ruleVersion || 'v1.0'}`;
 
       const list = $('#canary-events-list');
       const events = state.events || [];
       if (events.length === 0) {
         list.innerHTML = `
           <div class="empty-state">
-            <strong>最新已扫描确认块内，监控清单（Puzzle #140–#160 与创世 P2PK 样本）零异动。</strong>
+            <strong>最新已扫描确认块内，监控清单（Puzzle #140–#160 与 2009 创世 P2PK）零异动。</strong>
             <div class="small" style="margin-top:6px;">
               扫描游标：<code>${cursor.height ? '#' + cursor.height : '未初始化'}</code>
               ${cursor.blockHash ? `（<code>${escapeHtml(shortHash(cursor.blockHash, 12, 10))}</code>）` : ''}。
-              定时任务由 GitHub Actions 按确认块推进，漏跑可自动补扫，支持区块重组回滚。
+              定时任务由 GitHub Actions 按确认块推进，漏跑可自动补扫并支持区块重组回滚。
             </div>
           </div>
         `;
@@ -224,7 +360,7 @@ function renderReport(report) {
     : '未知（上游受限）';
 
   const utxoStr = bal.utxoCount !== null && bal.utxoCount !== undefined
-    ? `${bal.utxoCount} 个 UTXO · 收款 ${bal.receiveCount ?? '—'} / 花费 ${bal.spentCount ?? '—'}`
+    ? `${bal.utxoCount} UTXO · 收 ${bal.receiveCount ?? '—'} / 支 ${bal.spentCount ?? '—'}`
     : '未知';
 
   const pubkeysHtml =
@@ -328,7 +464,10 @@ function renderReport(report) {
 
       <div class="result-footer-actions">
         <div class="small muted mono">CLI 复验：<code>${escapeHtml(cliCmd)}</code></div>
-        <button id="copy-json-btn" type="button" class="btn-secondary">复制完整 JSON 报告</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a href="#ecosystem" class="btn-secondary" style="padding:7px 12px;font-size:0.82rem;">需要迁移架构咨询？联系作者</a>
+          <button id="copy-json-btn" type="button" class="btn-secondary" style="padding:7px 12px;font-size:0.82rem;">复制完整 JSON 报告</button>
+        </div>
       </div>
     </div>
   `;
@@ -357,9 +496,9 @@ async function runInspection(rawInput) {
   const btn = $('#inspect-btn');
   const source = $('#source-select').value;
   btn.disabled = true;
-  btn.textContent = '本地解码并查询中…';
+  btn.textContent = '检测中…';
   $('#inspect-result').classList.add('hidden');
-  setStatus(`正在浏览器本地校验地址格式并直连 ${source} 只读接口…`, false);
+  setStatus(`正在浏览器本地校验格式并直连 ${source} 只读接口…`, false);
 
   try {
     const report = await inspectBitcoinTarget(value, { source, fallback: true, maxTxPages: 6 });
@@ -373,7 +512,7 @@ async function runInspection(rawInput) {
     setStatus(`查询失败：${err?.message || String(err)}`, true);
   } finally {
     btn.disabled = false;
-    btn.textContent = '开始检测';
+    btn.textContent = (I18N[currentLang] || I18N.zh).inspectBtn;
   }
 }
 
@@ -393,7 +532,6 @@ function initInspector() {
     });
   });
 
-  // Support deep link ?q=<address>
   const q = new URLSearchParams(window.location.search).get('q');
   if (q) {
     input.value = q;
@@ -405,55 +543,55 @@ function initInspector() {
 const QUIZ_QUESTIONS = [
   {
     id: 'addrType',
-    q: '1. 你主力囤币使用的 BTC 地址类型是？',
+    q: '1. 主力囤币使用的 BTC 地址类型？',
     options: [
       { label: '原生隔离见证 bc1q (P2WPKH / P2WSH)', pts: 25 },
-      { label: '嵌套隔离见证 3... (P2SH) 或传统 1... (P2PKH)', pts: 15 },
+      { label: '嵌套 3... (P2SH) 或传统 1... (P2PKH)', pts: 15 },
       { label: 'Taproot bc1p (P2TR，公钥已上链)', pts: 5 },
-      { label: '2010 年前的远古 P2PK / 不清楚', pts: 0 },
+      { label: '2010 年前 P2PK / 不清楚', pts: 0 },
     ],
   },
   {
     id: 'spentReuse',
-    q: '2. 这个主力地址历史上是否对外转出（花费）过？',
+    q: '2. 主力地址历史上是否对外转出（花费）过？',
     options: [
       { label: '从未转出过（只进不出）', pts: 25 },
-      { label: '转出过一次，但转完后已清空不再使用', pts: 20 },
-      { label: '转出过，且当前仍有余额或继续往里转币', pts: 0 },
+      { label: '转出过一次，但已清空不再使用', pts: 20 },
+      { label: '转出过，且当前仍有余额或继续收币', pts: 0 },
     ],
   },
   {
     id: 'multiReceive',
-    q: '3. 每次收币时，你的钱包是否会生成全新地址？',
+    q: '3. 每次收币时是否生成全新地址？',
     options: [
-      { label: '是，每次收款严格使用全新地址', pts: 15 },
-      { label: '偶尔复用同一个地址方便记忆', pts: 6 },
-      { label: '长期只用 1 个固定地址收发', pts: 0 },
+      { label: '是，每次收款严格使用新地址', pts: 15 },
+      { label: '偶尔复用同一个地址', pts: 6 },
+      { label: '长期固定用 1 个地址收发', pts: 0 },
     ],
   },
   {
     id: 'custody',
-    q: '4. 你的大额 BTC 目前存放在哪里？',
+    q: '4. 大额 BTC 目前存放在哪里？',
     options: [
-      { label: '开源硬件钱包 / 离线冷签（助记词未触网）', pts: 15 },
-      { label: '手机/电脑热钱包', pts: 8 },
-      { label: '交易所托管（无法自控 UTXO 与迁移节奏）', pts: 4 },
+      { label: '开源硬件钱包 / 离线冷签', pts: 15 },
+      { label: '手机 / 电脑热钱包', pts: 8 },
+      { label: '交易所托管', pts: 4 },
     ],
   },
   {
     id: 'backup',
     q: '5. 助记词备份与恢复演练情况？',
     options: [
-      { label: '物理离线多点备份，且验证过恢复流程', pts: 10 },
+      { label: '物理离线多点备份，且验证过恢复', pts: 10 },
       { label: '纸质记录，但从未验证恢复', pts: 5 },
-      { label: '截屏/存云盘/微信收藏', pts: 0 },
+      { label: '截屏 / 存云盘 / 聊天收藏', pts: 0 },
     ],
   },
   {
     id: 'antiScam',
-    q: '6. 如果明天收到“签名领取 kBTC/qBTC 抗量子空投”链接，你会？',
+    q: '6. 遇到“签名领取 kBTC/qBTC 抗量子空投”链接时？',
     options: [
-      { label: '直接无视，绝不签名、不连钱包、不交助记词', pts: 10 },
+      { label: '直接无视，绝不签名、不连钱包', pts: 10 },
       { label: '犹豫一下，可能用小钱包试试', pts: 3 },
       { label: '赶紧连钱包领空投防身', pts: 0 },
     ],
@@ -480,11 +618,11 @@ function computeQuizResult() {
   if (score >= 85) {
     grade = 'A';
     gradeClass = 'grade-a';
-    summary = '你的持仓处于当前比特币主网条件下最理想的“量子卫生”状态：公钥未长期暴露、操作习惯良好，只需持续关注 BIP-360 与后量子软分叉进展。';
+    summary = '处于当前比特币主网条件下最理想的量子卫生状态：公钥未长期暴露、操作习惯良好，只需持续关注 BIP-360 与后量子软分叉进展。';
   } else if (score >= 65) {
     grade = 'B';
     gradeClass = 'grade-b';
-    summary = '整体基础不错，但仍有局部暴露面（如 Taproot 长期大额存放、地址复用或备份薄弱）可以低成本优化。';
+    summary = '整体基础良好，但仍有局部暴露面（如 Taproot 长期大额存放、地址复用或备份薄弱）可以低成本优化。';
   } else if (score >= 45) {
     grade = 'C';
     gradeClass = 'grade-c';
@@ -499,13 +637,13 @@ function computeQuizResult() {
     tips.push('已花费过且仍留有余额的地址公钥已永久留在链上：可在可信钱包生成全新未花费 P2WPKH 地址进行一次性整理迁移。');
   }
   if (quizAnswers.multiReceive !== 0) {
-    tips.push('养成“一笔收款一个新地址”的习惯，不仅能降低隐私关联，也能防止未来某笔花费连带暴露其余 UTXO。');
+    tips.push('养成“一笔收款一个新地址”的习惯，减少隐私关联并防止单笔花费连带暴露其余 UTXO。');
   }
   if (quizAnswers.antiScam !== 0) {
     tips.push('警惕所有抗量子空投/签名验证骗局：当前主网尚无原生后量子地址，任何催你签名迁移的第三方站点都是钓鱼。');
   }
   if (tips.length === 0) {
-    tips.push('继续保持零复用、离线备份习惯，用本雷达跟踪 BIP-360 / 后量子签名软分叉与金丝雀块动态即可。');
+    tips.push('继续保持零复用与离线备份习惯，用本雷达跟踪 BIP-360 / 后量子签名软分叉与金丝雀块动态即可。');
   }
 
   return { score, grade, gradeClass, summary, tips };
@@ -547,12 +685,12 @@ function renderQuiz() {
       `【BTC 量子雷达 · 持仓卫生自测】`,
       `评级：${r.grade} 级（${r.score}/100）`,
       `结论：${r.summary}`,
-      `免费免私钥公钥暴露检测：https://web3.hequbing.com`,
+      `免费免私钥公钥暴露检测：https://web3.hequbing.com/btc-quantum/`,
     ].join('\n');
     try {
       await navigator.clipboard.writeText(text);
       $('#copy-card-text-btn').textContent = '已复制战报 ✓';
-      setTimeout(() => ($('#copy-card-text-btn').textContent = '复制文字战报'), 1800);
+      setTimeout(() => ($('#copy-card-text-btn').textContent = (I18N[currentLang] || I18N.zh).copyTextBtn), 1800);
     } catch {
       alert(text);
     }
@@ -562,40 +700,39 @@ function renderQuiz() {
     const r = computeQuizResult();
     const canvas = $('#share-card-canvas');
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#080b10';
+    ctx.fillStyle = '#f6f5f1';
     ctx.fillRect(0, 0, 900, 500);
 
-    // Subtle border & accent bar
-    ctx.strokeStyle = '#202a3c';
+    ctx.strokeStyle = '#d4d7cf';
     ctx.lineWidth = 2;
     ctx.strokeRect(20, 20, 860, 460);
-    ctx.fillStyle = '#f7931a';
-    ctx.fillRect(20, 20, 860, 6);
+    ctx.fillStyle = '#193e35';
+    ctx.fillRect(20, 20, 860, 8);
 
-    ctx.fillStyle = '#93a1b5';
-    ctx.font = '600 20px ui-monospace, Menlo, sans-serif';
-    ctx.fillText('BTC QUANTUM RADAR · web3.hequbing.com', 54, 78);
+    ctx.fillStyle = '#9b744c';
+    ctx.font = '600 18px ui-monospace, Menlo, sans-serif';
+    ctx.fillText('BTC QUANTUM RADAR · web3.hequbing.com/btc-quantum/', 54, 78);
 
-    ctx.fillStyle = '#eef2f7';
-    ctx.font = '700 34px -apple-system, PingFang SC, sans-serif';
-    ctx.fillText('我的比特币持仓抗量子卫生评级', 54, 134);
+    ctx.fillStyle = '#202723';
+    ctx.font = '600 32px Georgia, "Songti SC", serif';
+    ctx.fillText('比特币持仓抗量子卫生自测评级', 54, 134);
 
-    const gradeColors = { A: '#22c55e', B: '#38bdf8', C: '#f59e0b', D: '#ef4444' };
-    ctx.fillStyle = gradeColors[r.grade] || '#f7931a';
-    ctx.font = '800 104px ui-monospace, Menlo, sans-serif';
-    ctx.fillText(`${r.grade} 级`, 54, 260);
+    const gradeColors = { A: '#195e42', B: '#193e35', C: '#9b6418', D: '#9f2d22' };
+    ctx.fillStyle = gradeColors[r.grade] || '#193e35';
+    ctx.font = '700 96px Georgia, "Songti SC", serif';
+    ctx.fillText(`${r.grade} 级`, 54, 256);
 
-    ctx.fillStyle = '#eef2f7';
+    ctx.fillStyle = '#202723';
     ctx.font = '700 36px ui-monospace, Menlo, sans-serif';
-    ctx.fillText(`${r.score} / 100`, 330, 245);
+    ctx.fillText(`${r.score} / 100`, 320, 242);
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '400 22px -apple-system, PingFang SC, sans-serif';
-    wrapCanvasText(ctx, r.summary, 54, 326, 790, 32);
+    ctx.fillStyle = '#444b47';
+    ctx.font = '400 21px -apple-system, PingFang SC, sans-serif';
+    wrapCanvasText(ctx, r.summary, 54, 322, 790, 32);
 
-    ctx.fillStyle = '#64748b';
-    ctx.font = '500 18px ui-monospace, Menlo, sans-serif';
-    ctx.fillText('零私钥 · 零钱包连接 · 开源可验证  |  https://web3.hequbing.com', 54, 446);
+    ctx.fillStyle = '#656c67';
+    ctx.font = '500 17px ui-monospace, Menlo, sans-serif';
+    ctx.fillText('Apache-2.0 开源 · 零私钥 · 零钱包连接  |  贺去病 hequbing.com', 54, 446);
 
     const link = document.createElement('a');
     link.download = `btc-quantum-radar-${r.grade}-${r.score}.png`;
@@ -631,6 +768,7 @@ function updateQuizSummary() {
 }
 
 // Boot
+initControls();
 loadNetworkSnapshot();
 loadCanaryData();
 loadMilestones();

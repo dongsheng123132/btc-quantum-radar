@@ -3,53 +3,76 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BTC 量子雷达 · Bitcoin Quantum Exposure Radar</title>
-  <meta name="description" content="零私钥、纯前端只读的比特币链上公钥量子暴露体检与原始块金丝雀监控雷达。精确区分 P2PK / P2TR / P2PKH / P2WPKH / P2SH / P2WSH 暴露状态。" />
-  <meta property="og:title" content="BTC 量子雷达 · 链上已有 ~690 万枚 BTC 公钥暴露" />
-  <meta property="og:description" content="免费开源、零私钥、浏览器直连链上节点检测你的 BTC 地址公钥是否已暴露。" />
+  <title>BTC 量子雷达 · Bitcoin Quantum Exposure Radar | web3.hequbing.com</title>
+  <meta name="description" content="零私钥、纯前端只读的比特币链上公钥量子暴露体检与原始块金丝雀监控雷达。Apache-2.0 开源，贺去病（hequbing.com）出品。" />
+  <meta property="og:title" content="BTC 量子雷达 · 链上已有 ~690 万枚 BTC 公钥处于暴露状态" />
+  <meta property="og:description" content="免费开源、零私钥、浏览器直连链上只读节点检测你的 BTC 地址公钥是否已暴露。" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="radar-grid-bg" aria-hidden="true"></div>
-
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-pulse" aria-hidden="true"></span>
-        <span class="brand-name">BTC 量子雷达</span>
-        <span class="brand-domain">web3.hequbing.com</span>
-      </a>
-      <nav class="nav-links" aria-label="页面导航">
-        <a href="#inspector">地址体检</a>
-        <a href="#canary">金丝雀监控</a>
-        <a href="#self-test">6 题自测</a>
-        <a href="#milestones">里程碑与防骗</a>
-        <a href="#opensource" class="nav-pill">开源 &amp; CLI</a>
-      </nav>
+      <div class="brand-group">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">量</span>
+          <span class="brand-name" data-i18n="brandName">BTC 量子雷达</span>
+        </a>
+        <a class="back-home" href="https://web3.hequbing.com/" data-i18n="backHome">← web3.hequbing.com</a>
+      </div>
+      <div class="topbar-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#inspector" data-i18n="navInspect">地址体检</a>
+          <a href="#canary" data-i18n="navCanary">金丝雀监控</a>
+          <a href="#self-test" data-i18n="navQuiz">6 题自测</a>
+          <a href="#milestones" data-i18n="navMilestones">里程碑与防骗</a>
+          <a href="#ecosystem" data-i18n="navEcosystem">配套工具与咨询</a>
+        </nav>
+        <div class="topbar-controls">
+          <button id="lang-toggle" type="button" class="ctrl-btn" title="Switch language">EN</button>
+          <button id="theme-toggle" type="button" class="ctrl-btn" title="Switch theme" data-i18n="themeDark">深色</button>
+          <a class="ctrl-btn ctrl-github" href="https://github.com/dongsheng123132/btc-quantum-radar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="top" class="container">
     <!-- 1. HERO: Verifiable Network-Wide Exposure Number -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-kicker">
-        <span class="dot-live"></span>
-        <span>只读公开链上事实 · 零私钥 · 零钱包连接</span>
+      <div class="meta-strip mono">
+        <span data-i18n="heroStrip1">APACHE-2.0 OPEN SOURCE</span>
+        <span class="sep">/</span>
+        <span data-i18n="heroStrip2">ZERO PRIVATE KEY</span>
+        <span class="sep">/</span>
+        <span data-i18n="heroStrip3">CLIENT-SIDE READ-ONLY</span>
       </div>
-      <h1 id="hero-title" class="hero-title">
-        链上已有约 <span id="hero-exposed-btc" class="num-accent">6,900,000</span> BTC 的公钥处于暴露状态
-      </h1>
-      <p class="hero-subtitle">
-        约占当前流通供应量的 <strong id="hero-exposed-pct">34.6%</strong>。这不是对 Q-Day 日期的猜测，而是已经写入比特币区块链的密码学事实——一旦未来具备容错能力的量子计算机（CRQC）落地，已暴露公钥的输出将失去“哈希缓冲时间”。
-      </p>
+
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title" class="hero-title">
+            <span data-i18n="heroPrefix">链上已有约</span>
+            <span id="hero-exposed-btc" class="num-accent">6,900,000</span>
+            <span data-i18n="heroSuffix">BTC 的公钥处于暴露状态</span>
+          </h1>
+          <p class="hero-subtitle">
+            <span data-i18n="heroDesc1">约占流通总量的</span>
+            <strong id="hero-exposed-pct">34.6%</strong><span data-i18n="heroDesc2">。这不是对 Q-Day 日期的预测，而是已经写入比特币区块链的密码学事实——一旦未来具备容错能力的量子计算机（CRQC）落地，已暴露公钥的输出将失去哈希缓冲窗口。</span>
+          </p>
+        </div>
+        <div class="hero-cta-box">
+          <a href="#inspector" class="btn-primary full-width" data-i18n="heroCtaInspect">立即检测你的 BTC 地址 →</a>
+          <a href="#canary" class="btn-secondary full-width" data-i18n="heroCtaCanary">查看确认块金丝雀日志</a>
+          <div class="mono muted tiny" style="margin-top:8px;" data-i18n="heroByline">由 贺去病（hequbing.com）开源维护</div>
+        </div>
+      </div>
 
       <div class="exposure-bar-card">
         <div class="bar-header">
-          <span>全网已暴露公钥结构拆解（去重口径）</span>
-          <span id="snapshot-meta" class="mono muted">引用基准：Project Eleven Bitcoin Risq List</span>
+          <span data-i18n="barTitle">全网已暴露公钥结构拆解（去重口径）</span>
+          <span id="snapshot-meta" class="mono muted small">基准快照：Project Eleven Bitcoin Risq List</span>
         </div>
-        <div id="breakdown-bar" class="stacked-bar" role="img" aria-label="全网暴露公钥结构比例条"></div>
+        <div id="breakdown-bar" class="stacked-bar" role="img" aria-label="Network public-key exposure breakdown"></div>
         <div id="breakdown-legend" class="breakdown-grid"></div>
         <p id="snapshot-disclaimer" class="footnote"></p>
       </div>
@@ -59,11 +82,11 @@
     <section id="inspector" class="section" aria-labelledby="inspector-title">
       <div class="section-head">
         <div>
-          <span class="step-tag">01 / 核心工具</span>
-          <h2 id="inspector-title">免私钥 BTC 地址公钥暴露体检</h2>
+          <span class="step-tag">01 / INSPECTOR</span>
+          <h2 id="inspector-title" data-i18n="sec1Title">免私钥 BTC 地址公钥暴露体检</h2>
         </div>
         <div class="source-picker">
-          <label for="source-select">只读链上数据源</label>
+          <label for="source-select" data-i18n="sourceLabel">只读节点</label>
           <select id="source-select">
             <option value="mempool" selected>mempool.space（自动回退 Blockstream）</option>
             <option value="blockstream">Blockstream Esplora（自动回退 mempool）</option>
@@ -72,10 +95,9 @@
       </div>
 
       <div class="safety-banner" role="note">
-        <span class="safety-badge">安全红线</span>
-        <span>
-          <strong>绝不索取私钥、助记词、签名或钱包连接，并主动拒绝 <code>xpub/ypub/zpub</code>。</strong>
-          地址解码与公钥哈希核验 100% 在你的浏览器本地运行，仅向你选定的公开 Esplora 节点查询只读链上历史（按 <kbd>F12</kbd> Network 可验证，本站无后端收集）。
+        <span class="safety-badge mono" data-i18n="safetyTag">READ-ONLY</span>
+        <span data-i18n="safetyBody">
+          绝不索取私钥、助记词、签名或钱包连接，并主动拦截 xpub/ypub/zpub。地址解码与公钥哈希核验完全在浏览器本地执行，仅直连你选定的公开 Esplora 只读接口（按 F12 Network 可自行验证，本站无后端收集）。
         </span>
       </div>
 
@@ -87,16 +109,16 @@
             spellcheck="false"
             autocomplete="off"
             placeholder="输入单个主网 BTC 地址（1... / 3... / bc1q... / bc1p...）或原始 P2PK 输出（txid:vout）"
-            aria-label="比特币主网地址或 txid:vout"
+            aria-label="Bitcoin mainnet address or txid:vout"
           />
-          <button id="inspect-btn" type="submit" class="btn-primary">开始检测</button>
+          <button id="inspect-btn" type="submit" class="btn-primary" data-i18n="inspectBtn">开始检测</button>
         </div>
         <div class="sample-row">
-          <span class="sample-label">一键实测主网样本：</span>
-          <button type="button" class="chip" data-sample="1QKBaU6WAeycb3DbKbLBkX7vJiaS8r42Xo">Puzzle #140（复用暴露 · 红）</button>
-          <button type="button" class="chip" data-sample="0e3e2357e806b6cdb1f70b54c3a3a17b6714ee1f0e68bebb44a74b1efd512098:0">Block #1（原始 P2PK · 红）</button>
-          <button type="button" class="chip" data-sample="bc1pu5nteqjwqh0evnrzg5hy62qzlzttdfztk64ghkhc4h4gkreq9mtqvfqt6m">Taproot bc1p（结构暴露 · 红）</button>
-          <button type="button" class="chip" data-sample="bc1qje366e6eg6ndmcyuj85akmqsqx4uehe5pdn920">未花 SegWit（未发现暴露 · 绿）</button>
+          <span class="sample-label" data-i18n="sampleLabel">主网实测样本：</span>
+          <button type="button" class="chip" data-sample="1QKBaU6WAeycb3DbKbLBkX7vJiaS8r42Xo">Puzzle #140 · 复用暴露</button>
+          <button type="button" class="chip" data-sample="0e3e2357e806b6cdb1f70b54c3a3a17b6714ee1f0e68bebb44a74b1efd512098:0">Block #1 · 原始 P2PK</button>
+          <button type="button" class="chip" data-sample="bc1pu5nteqjwqh0evnrzg5hy62qzlzttdfztk64ghkhc4h4gkreq9mtqvfqt6m">Taproot bc1p · 结构暴露</button>
+          <button type="button" class="chip" data-sample="bc1qje366e6eg6ndmcyuj85akmqsqx4uehe5pdn920">未花 SegWit · 未发现暴露</button>
         </div>
       </form>
 
@@ -108,38 +130,38 @@
     <section id="canary" class="section" aria-labelledby="canary-title">
       <div class="section-head">
         <div>
-          <span class="step-tag">02 / 确认块金丝雀</span>
-          <h2 id="canary-title">高敏金丝雀监控与远古异动日志</h2>
+          <span class="step-tag">02 / CANARY MONITOR</span>
+          <h2 id="canary-title" data-i18n="sec2Title">高敏金丝雀监控与确认块异动日志</h2>
         </div>
         <div id="canary-cursor-badge" class="cursor-badge mono">正在加载扫描游标…</div>
       </div>
 
-      <p class="section-desc">
-        本系统<strong>不轮询海量地址</strong>，而是通过开源脚本按确认块拉取 <code>/block/:hash/raw</code> 原始区块二进制，在内存中对 <code>txid:vout</code> 监控集合做 <code>O(1)</code> 匹配，并记录 <code>height + blockHash + prevBlockHash</code> 以处理重组回滚。任何命中均按「链上事实 / 异常等级 / 可能解释」三段披露，绝不武断归因。
+      <p class="section-desc" data-i18n="sec2Desc">
+        不轮询海量地址，而是由开源扫描器按确认块拉取 /block/:hash/raw 原始区块二进制，在内存中对 txid:vout 集合做 O(1) 匹配，并记录 height + blockHash + prevBlockHash 处理重组回滚。任何命中按「链上事实 / 异常等级 / 可能解释」三段披露，绝不武断归因。
       </p>
 
       <div class="canary-grid">
         <div class="card">
           <div class="card-head">
-            <h3>确认块异动事件流（Alpha 归因日志）</h3>
-            <span class="mono muted" id="canary-stats-line">—</span>
+            <h3 data-i18n="eventsTitle">确认块异动事件流</h3>
+            <span class="mono muted small" id="canary-stats-line">—</span>
           </div>
           <div id="canary-events-list" class="events-list"></div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h3>实时盯盘清单（Puzzle 高位 + 2009 创世 P2PK）</h3>
-            <span class="mono muted" id="watchlist-count-tag">—</span>
+            <h3 data-i18n="watchlistTitle">盯盘清单（Puzzle 高位 + 2009 P2PK）</h3>
+            <span class="mono muted small" id="watchlist-count-tag">—</span>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>标的</th>
-                  <th>分组</th>
-                  <th>余额 (BTC)</th>
-                  <th>操作</th>
+                  <th data-i18n="thTarget">标的</th>
+                  <th data-i18n="thGroup">分组</th>
+                  <th data-i18n="thBal">余额 (BTC)</th>
+                  <th data-i18n="thAction">操作</th>
                 </tr>
               </thead>
               <tbody id="watchlist-tbody"></tbody>
@@ -153,10 +175,10 @@
     <section id="self-test" class="section" aria-labelledby="selftest-title">
       <div class="section-head">
         <div>
-          <span class="step-tag">03 / 纯前端交互自测</span>
-          <h2 id="selftest-title">Q-Day 持仓卫生 6 题自测（生成分享卡）</h2>
+          <span class="step-tag">03 / HYGIENE SELF-CHECK</span>
+          <h2 id="selftest-title" data-i18n="sec3Title">Q-Day 持仓卫生 6 题自测</h2>
         </div>
-        <span class="mono muted">零数据上传 · 浏览器本地打分</span>
+        <span class="mono muted small" data-i18n="sec3Sub">浏览器本地打分 · 零数据上传</span>
       </div>
 
       <div class="selftest-layout">
@@ -164,7 +186,7 @@
         <div class="card quiz-result-card">
           <div class="quiz-grade-row">
             <div>
-              <div class="muted small">当前持仓抗量子卫生评级</div>
+              <div class="muted small" data-i18n="quizGradeLabel">当前持仓抗量子卫生评级</div>
               <div id="quiz-grade" class="quiz-grade grade-b">B 级</div>
             </div>
             <div class="quiz-score-box">
@@ -175,8 +197,8 @@
           <p id="quiz-summary" class="quiz-summary"></p>
           <ul id="quiz-tips" class="tips-list"></ul>
           <div class="quiz-actions">
-            <button id="copy-card-text-btn" type="button" class="btn-secondary">复制文字战报</button>
-            <button id="download-card-png-btn" type="button" class="btn-primary">下载 PNG 分享卡</button>
+            <button id="copy-card-text-btn" type="button" class="btn-secondary" data-i18n="copyTextBtn">复制文字战报</button>
+            <button id="download-card-png-btn" type="button" class="btn-primary" data-i18n="downloadPngBtn">下载 PNG 分享卡</button>
           </div>
           <canvas id="share-card-canvas" width="900" height="500" class="hidden" aria-hidden="true"></canvas>
         </div>
@@ -187,65 +209,102 @@
     <section id="milestones" class="section" aria-labelledby="milestones-title">
       <div class="section-head">
         <div>
-          <span class="step-tag">04 / 事实时间线与防骗</span>
-          <h2 id="milestones-title">可验证量子里程碑 &amp; 抗量子骗局红线</h2>
+          <span class="step-tag">04 / MILESTONES &amp; ANTI-SCAM</span>
+          <h2 id="milestones-title" data-i18n="sec4Title">可验证量子里程碑 &amp; 抗量子骗局红线</h2>
         </div>
       </div>
 
       <div class="two-col">
         <div class="card">
           <div class="card-head">
-            <h3>可验证里程碑（不押 Q-Day 倒计时）</h3>
-            <span class="mono muted">截至 2026-12</span>
+            <h3 data-i18n="milestonesCardTitle">可验证里程碑（不押 Q-Day 倒计时）</h3>
+            <span class="mono muted small">2025 – 2027</span>
           </div>
           <ol id="milestones-list" class="timeline"></ol>
         </div>
 
         <div class="card scam-card">
           <div class="card-head">
-            <h3>当前高发「抗量子骗局」识别清单</h3>
-            <span class="badge-red">100% 诈骗红线</span>
+            <h3 data-i18n="scamCardTitle">高发「抗量子骗局」识别红线</h3>
+            <span class="badge-red mono">SCAM ALERT</span>
           </div>
           <ul class="scam-list">
             <li>
               <strong>假借“kBTC / qBTC 抗量子空投”索要私钥或签名：</strong>
-              要求你输入助记词、导出私钥或连接钱包签名领取抗量子分叉币的，一律是钓鱼；且对未暴露地址进行链外签名反而可能提前泄露公钥。
+              任何要求输入助记词、导出私钥或连接钱包签名领空投的都是钓鱼；对未暴露地址做签名反而可能提前泄露公钥。
             </li>
             <li>
               <strong>声称“立即把 BTC 转入量子安全托管地址”：</strong>
-              截至 2026 年 12 月，比特币主网<strong>尚无原生后量子地址类型</strong>（BIP-360 / BIP-361 仍在草案阶段）。任何让你把币转到第三方“抗量子保险箱”的网站都是骗局。
+              截至 2026 年 12 月，比特币主网<strong>尚无原生后量子地址类型</strong>（BIP-360 / BIP-361 仍在草案阶段）。所有催你转币进第三方“抗量子金库”的站点均不可信。
             </li>
             <li>
               <strong>要求上传 xpub 或安装来历不明的“量子升级插件”：</strong>
-              <code>xpub</code> 会暴露你的全部历史与未来收款地址关联，属于严重隐私与定向攻击风险。
+              <code>xpub</code> 会暴露全部非硬化分支收款地址关联，属于严重的隐私与定向攻击风险。
             </li>
             <li>
-              <strong>真正可行的“量子卫生”原则：</strong>
-              ① 不复用同一收款地址；② 长期冷存优先使用全新密钥、从未花费的 <code>P2WPKH (bc1q)</code>（可避免长期暴露，但首次花费时仍会揭露公钥）；③ 耐心等待 Bitcoin Core 软分叉落地。
+              <strong>当下真正可执行的卫生原则：</strong>
+              不复用收款地址；长期冷存优先使用全新密钥、从未花费的 <code>P2WPKH (bc1q)</code>（可避免长期暴露，首次花费时仍会揭露公钥）；等待 Bitcoin Core 软分叉正式落地。
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 6. OPEN SOURCE & LOCAL CLI VERIFICATION -->
-    <section id="opensource" class="section" aria-labelledby="opensource-title">
-      <div class="card opensource-card">
+    <!-- 6. OPEN SOURCE CLI + SIBLING TOOLS & FUNNEL TO HEQUBING -->
+    <section id="ecosystem" class="section" aria-labelledby="ecosystem-title">
+      <div class="section-head">
         <div>
-          <span class="step-tag">05 / 开源可审计</span>
-          <h2 id="opensource-title">零依赖单源码：浏览器与本地 CLI 跑的是同一套代码</h2>
-          <p class="section-desc">
-            地址解码（Base58Check / Bech32 / Bech32m）、公钥哈希验证（纯 JS SHA-256 &amp; RIPEMD-160）、脚本暴露判定与原始块二进制解析全部开源且<strong>零第三方 npm 依赖</strong>。如果你不信任任何网页，可以直接在本地用 Node 20+ 跑同一套引擎：
-          </p>
-          <pre class="code-block"><code># 1) 本地检测任意主网地址或 P2PK 输出（零私钥）
+          <span class="step-tag">05 / OPEN SOURCE SUITE &amp; CONSULTING</span>
+          <h2 id="ecosystem-title" data-i18n="sec5Title">开源全家桶、本地 CLI 复验与只读技术咨询</h2>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <h3 data-i18n="cliCardTitle">零依赖单源码：用本地 Node 20+ 独立复验</h3>
+          <a href="https://github.com/dongsheng123132/btc-quantum-radar" target="_blank" rel="noopener noreferrer" class="mono small">github.com/dongsheng123132/btc-quantum-radar ↗</a>
+        </div>
+        <p class="section-desc" style="margin-bottom:12px;" data-i18n="cliDesc">
+          本页面调用的 public/core/*.mjs 与命令行脚本完全同源且零 npm 依赖。不信任任何网页时，可直接克隆仓库在本地终端核验你的地址：
+        </p>
+        <pre class="code-block"><code>git clone https://github.com/dongsheng123132/btc-quantum-radar.git
+cd btc-quantum-radar &amp;&amp; npm test
 node bin/btc-quantum-check.mjs 1QKBaU6WAeycb3DbKbLBkX7vJiaS8r42Xo
-node bin/btc-quantum-check.mjs 0e3e2357e806b6cdb1f70b54c3a3a17b6714ee1f0e68bebb44a74b1efd512098:0 --json
-
-# 2) 运行全套密码学与原始块扫块单元测试
-npm test
-
-# 3) 本地手动拉取最新主网确认块扫描金丝雀
 node scripts/scan-canary.mjs --max-blocks 3</code></pre>
+      </div>
+
+      <div class="suite-grid">
+        <div class="card">
+          <div class="suite-tag mono">Apache-2.0 · 本地自救</div>
+          <h3>Reclaim Wallet Rescue</h3>
+          <p class="muted small">
+            全本地 Web3 钱包自救、乱序/错词助记词恢复、本机泄露体检与鬼城公链撤离预演工具。100% 本地运行，用完即零覆写内存。
+          </p>
+          <a href="https://github.com/dongsheng123132/reclaim-wallet-rescue" target="_blank" rel="noopener noreferrer" class="mono small">GitHub: reclaim-wallet-rescue ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="suite-tag mono">Apache-2.0 · 零签名只读</div>
+          <h3>chain-audit-cli</h3>
+          <p class="muted small">
+            零私钥、零签名依赖的多链对账与可复核取证 CLI。覆盖 11 条 EVM 链 + Solana / Sui / Bitcoin，严格遵守 unknown ≠ 0 并附 SHA-256 校验。
+          </p>
+          <a href="https://github.com/dongsheng123132/chain-audit-cli" target="_blank" rel="noopener noreferrer" class="mono small">GitHub: chain-audit-cli ↗</a>
+        </div>
+
+        <div class="card contact-funnel-card">
+          <div class="suite-tag mono">只读技术咨询 · 三不原则</div>
+          <h3 data-i18n="contactTitle">联系作者 · 贺去病</h3>
+          <p class="muted small" data-i18n="contactDesc">
+            需要多链资产只读体检、冷热钱包迁移架构建议或正式委托链上分析？严守「零托管、零接触私钥、零兑换撮合」合规红线，沟通请勿发送任何私钥或助记词。
+          </p>
+          <div class="contact-links mono small">
+            <div><span class="muted">Web3 主站：</span><a href="https://web3.hequbing.com/" target="_blank" rel="noopener noreferrer">web3.hequbing.com</a></div>
+            <div><span class="muted">个人主页：</span><a href="https://hequbing.com" target="_blank" rel="noopener noreferrer">hequbing.com</a></div>
+            <div><span class="muted">咨询邮箱：</span><a href="mailto:hefangsheng@gmail.com">hefangsheng@gmail.com</a></div>
+            <div><span class="muted">微信联系：</span><strong>hecare888</strong>（备注：BTC量子/Web3只读）</div>
+            <div><span class="muted">Telegram：</span><a href="https://t.me/dsds8848" target="_blank" rel="noopener noreferrer">t.me/dsds8848</a> · <a href="https://x.com/FangshengH" target="_blank" rel="noopener noreferrer">X @FangshengH</a></div>
+          </div>
         </div>
       </div>
     </section>
@@ -253,11 +312,11 @@ node scripts/scan-canary.mjs --max-blocks 3</code></pre>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <strong>BTC 量子雷达</strong> · MIT Open Source · 部署目标 <code>web3.hequbing.com</code>
+      <div class="footer-top">
+        <strong>BTC 量子雷达</strong> · Apache-2.0 Open Source · <a href="https://web3.hequbing.com/">web3.hequbing.com</a> · <a href="https://hequbing.com" target="_blank" rel="noopener noreferrer">hequbing.com</a>
       </div>
       <div class="muted small">
-        隐私声明：本站静态部署，不收集、不记录你输入的任何地址；你选择的第三方 Esplora 节点（mempool.space / blockstream.info）可看到查询请求与来源 IP。本工具仅报告链上公钥暴露事实，不构成投资建议。
+        隐私与合规声明：本站为纯静态开源工具，不收集地址、不托管资产、不接触私钥、不从事任何兑换或撮合业务；你所选的第三方 Esplora 节点（mempool.space / blockstream.info）可看到查询地址与请求 IP。结果仅反映公开链上公钥暴露事实，不构成投资或法律意见。
       </div>
     </div>
   </footer>
