@@ -262,6 +262,21 @@ async function loadCanaryData() {
 
       const list = $('#canary-events-list');
       const events = state.events || [];
+      const checkpoints = (state.checkpoints || []).slice(-5).reverse();
+      const cpHtml = checkpoints.length
+        ? `<div class="checkpoint-list">
+            <div class="small muted"><strong>最近已校验确认块检查点（防重组链头核验）</strong></div>
+            ${checkpoints
+              .map(
+                (cp) => `<div class="checkpoint-row mono">
+                  <span>块 #${escapeHtml(cp.height)}</span>
+                  <a href="https://mempool.space/block/${escapeHtml(cp.blockHash)}" target="_blank" rel="noopener noreferrer">${escapeHtml(shortHash(cp.blockHash, 12, 10))} ↗</a>
+                </div>`
+              )
+              .join('')}
+          </div>`
+        : '';
+
       if (events.length === 0) {
         list.innerHTML = `
           <div class="empty-state">
@@ -272,6 +287,7 @@ async function loadCanaryData() {
               定时任务由 GitHub Actions 按确认块推进，漏跑可自动补扫并支持区块重组回滚。
             </div>
           </div>
+          ${cpHtml}
         `;
       } else {
         list.innerHTML = events
@@ -599,11 +615,11 @@ const QUIZ_QUESTIONS = [
 ];
 
 const quizAnswers = {
-  addrType: 0,
-  spentReuse: 0,
-  multiReceive: 0,
-  custody: 0,
-  backup: 0,
+  addrType: 1,
+  spentReuse: 1,
+  multiReceive: 1,
+  custody: 1,
+  backup: 1,
   antiScam: 0,
 };
 
