@@ -1,0 +1,46 @@
+name: BTC Quantum Canary Raw-Block Scan
+
+on:
+  schedule:
+    # Run roughly every 10 minutes (aligned with Bitcoin average block time)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      max_blocks:
+        description: 'Maximum confirmed blocks to scan in one run'
+        required: false
+        default: '6'
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit tests before scan
+        run: npm test
+
+      - name: Scan new confirmed Bitcoin blocks (/block/:hash/raw)
+        run: node scripts/scan-canary.mjs --max-blocks "${{ github.event.inputs.max_blocks || '6' }}"
+
+      - name: Commit updated canary cursor and events
+        run: |
+          if git diff --quiet public/data/canary-events.json; then
+            echo "No canary state changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/canary-events.json
+          git commit -m "chore(canary): update confirmed block scan cursor"
+          git push
