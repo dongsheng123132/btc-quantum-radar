@@ -2,13 +2,13 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "v1.0",
   "source": "mempool.space",
-  "updatedAt": "2026-12-09T12:39:06.242Z",
+  "updatedAt": "2026-12-10T03:43:57.530Z",
   "cursor": {
-    "height": 979184,
-    "blockHash": "00000000000000000000d1497d312d5af2a797ae905cc4279e5686e816ad9bea",
-    "prevBlockHash": "00000000000000000001ed1db1a5a617b5e40ab98f7640edb43c216d110d23d6"
+    "height": 979190,
+    "blockHash": "00000000000000000000101ed1fbd57a8d9a3dddba097eb35f39069a466325cd",
+    "prevBlockHash": "00000000000000000001ba2579ee2a49cf9733dc88424cb89fa9a8a91d414f05"
   },
-  "blocksScannedTotal": 27,
+  "blocksScannedTotal": 33,
   "watchedOutpointsCount": 41,
   "events": [],
   "startHeight": 979158,
@@ -147,6 +147,36 @@
       "height": 979184,
       "blockHash": "00000000000000000000d1497d312d5af2a797ae905cc4279e5686e816ad9bea",
       "prevBlockHash": "00000000000000000001ed1db1a5a617b5e40ab98f7640edb43c216d110d23d6"
+    },
+    {
+      "height": 979185,
+      "blockHash": "000000000000000000015d783547f6ffe93c1bca5bb7889a82f9c30602a79433",
+      "prevBlockHash": "00000000000000000000d1497d312d5af2a797ae905cc4279e5686e816ad9bea"
+    },
+    {
+      "height": 979186,
+      "blockHash": "00000000000000000001b5cf5beec31ae3deb8388207dc08d65b9b9f91b93f5a",
+      "prevBlockHash": "000000000000000000015d783547f6ffe93c1bca5bb7889a82f9c30602a79433"
+    },
+    {
+      "height": 979187,
+      "blockHash": "00000000000000000000b36ee079021ddc7c43517aa8fa3ba08d64effedaf75c",
+      "prevBlockHash": "00000000000000000001b5cf5beec31ae3deb8388207dc08d65b9b9f91b93f5a"
+    },
+    {
+      "height": 979188,
+      "blockHash": "000000000000000000000625d90ed8b65b4d8ba7563c605ee029ac67ef4f7f97",
+      "prevBlockHash": "00000000000000000000b36ee079021ddc7c43517aa8fa3ba08d64effedaf75c"
+    },
+    {
+      "height": 979189,
+      "blockHash": "00000000000000000001ba2579ee2a49cf9733dc88424cb89fa9a8a91d414f05",
+      "prevBlockHash": "000000000000000000000625d90ed8b65b4d8ba7563c605ee029ac67ef4f7f97"
+    },
+    {
+      "height": 979190,
+      "blockHash": "00000000000000000000101ed1fbd57a8d9a3dddba097eb35f39069a466325cd",
+      "prevBlockHash": "00000000000000000001ba2579ee2a49cf9733dc88424cb89fa9a8a91d414f05"
     }
   ]
 }
