@@ -14,6 +14,8 @@
 > **零 npm 依赖 · 零私钥/零签名 · 纯只读比特币链上公钥量子暴露体检与原始块金丝雀监控雷达**
 >
 > **作者 / 维护者**：贺去病（He Fangsheng，常驻广东深圳 · [web3.hequbing.com](https://web3.hequbing.com/)）  
+
+本项目的官网卡片：[BTC 量子雷达](https://www.hequbing.com/#p-btc-quantum-radar)
 > **配套 Apache-2.0 开源矩阵**：[Reclaim Wallet Rescue](https://github.com/dongsheng123132/reclaim-wallet-rescue)（全本地助记词与鬼城链自救）｜ [chain-audit-cli](https://github.com/dongsheng123132/chain-audit-cli)（零签名多链对账与只读取证）
 
 ---
@@ -79,3 +81,13 @@ node bin/btc-quantum-check.mjs 1QKBaU6WAeycb3DbKbLBkX7vJiaS8r42Xo --json
 - **开源协议 / License**：**[Apache License 2.0](./LICENSE)**（含明确的免责、专利授权与商标保留条款）。
 - **三不合规红线**：零托管不碰资金 · 零接触私钥原件 · 零兑换零法币撮合。
 - **人工只读技术支持（广东深圳 / 全国及全球远程中英文）**：如需 BTC 冷存与迁移架构规划、助记词乱序自救顾问、鬼城公链撤离或正式书面委托只读链上技术协查，请访问 **[https://web3.hequbing.com/](https://web3.hequbing.com/)**（微信 `hecare888` ｜ Email `hefangsheng@gmail.com` ｜ X [@Bitplus888](https://x.com/Bitplus888) ｜ Telegram [@dsds8848](https://t.me/dsds8848)）。
+
+<!-- xlink:related -->
+
+## 相关项目
+
+- [Reclaim 钱包自救](https://github.com/dongsheng123132/reclaim-wallet-rescue): 全本地运行的自有钱包自救工具：扫描本机散落的助记词碎片、恢复乱序或错词助记词、盘点多链资产并预演撤离。默认只读，报告只输出指纹。
+- [chain-audit-cli](https://github.com/dongsheng123132/chain-audit-cli): 零签名、零私钥的多链对账 CLI：把公开地址或交易哈希变成带区块高度、RPC 数据源与原始响应 SHA-256 的报告。查不到就写未知，不写 0。
+- [MoneySwitch 钱包](https://github.com/dongsheng123132/moneyswitch): 自托管的 Web3 云钱包：每个 agent 一把 MoneyKey，带每日/总额/单笔限额、允许主机、到期与吊销；超过阈值的人工审批，私钥始终留在服务器。
+
+全部项目见[官网项目索引](https://www.hequbing.com/#p-btc-quantum-radar)。
