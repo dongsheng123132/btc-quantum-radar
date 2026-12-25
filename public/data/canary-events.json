@@ -2,47 +2,17 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "v1.0",
   "source": "mempool.space",
-  "updatedAt": "2026-12-24T20:39:52.915Z",
+  "updatedAt": "2026-12-25T00:51:24.688Z",
   "cursor": {
-    "height": 979472,
-    "blockHash": "0000000000000000000081ac7ea68ccb121deb5c39e1c4e0f96d815859205fa6",
-    "prevBlockHash": "000000000000000000013db38c9f9a287a228514fa5c06dd97d5121d227c1e28"
+    "height": 979478,
+    "blockHash": "000000000000000000018df8f7c8635030b6fade145ede14d008b9b8a8bdc918",
+    "prevBlockHash": "0000000000000000000195efa776728839d7e9cdada769c6cbfdb2a1d866db3e"
   },
-  "blocksScannedTotal": 315,
+  "blocksScannedTotal": 321,
   "watchedOutpointsCount": 41,
   "events": [],
   "startHeight": 979158,
   "checkpoints": [
-    {
-      "height": 979329,
-      "blockHash": "00000000000000000001381d15df5a11b98c24ee16ea803b2d634e8700c2770c",
-      "prevBlockHash": "00000000000000000000da20d7164d4b65e3cf9ababf446a1e6905004a91d6f3"
-    },
-    {
-      "height": 979330,
-      "blockHash": "000000000000000000008155491ca4b418fdd1a1e64be10ff509a7118ac456b3",
-      "prevBlockHash": "00000000000000000001381d15df5a11b98c24ee16ea803b2d634e8700c2770c"
-    },
-    {
-      "height": 979331,
-      "blockHash": "00000000000000000000ef8c7cd7e8276e5bf45cffdae9b0b204c5460dc603fa",
-      "prevBlockHash": "000000000000000000008155491ca4b418fdd1a1e64be10ff509a7118ac456b3"
-    },
-    {
-      "height": 979332,
-      "blockHash": "0000000000000000000179d0c49409f87e6564a7d39194f80ddb5bd329049471",
-      "prevBlockHash": "00000000000000000000ef8c7cd7e8276e5bf45cffdae9b0b204c5460dc603fa"
-    },
-    {
-      "height": 979333,
-      "blockHash": "0000000000000000000181af021f82a9f60cfb907945e92180c68a468ac7ceca",
-      "prevBlockHash": "0000000000000000000179d0c49409f87e6564a7d39194f80ddb5bd329049471"
-    },
-    {
-      "height": 979334,
-      "blockHash": "00000000000000000000c1841ca3ce02cb9dda746e69fc782fb183d587901d6a",
-      "prevBlockHash": "0000000000000000000181af021f82a9f60cfb907945e92180c68a468ac7ceca"
-    },
     {
       "height": 979335,
       "blockHash": "00000000000000000000bbff6c2534b9421b5aff3f20825f47ff8c0e6810d3ba",
@@ -732,6 +702,36 @@
       "height": 979472,
       "blockHash": "0000000000000000000081ac7ea68ccb121deb5c39e1c4e0f96d815859205fa6",
       "prevBlockHash": "000000000000000000013db38c9f9a287a228514fa5c06dd97d5121d227c1e28"
+    },
+    {
+      "height": 979473,
+      "blockHash": "00000000000000000001d9ea94fd71f8acd7ddce5ae65f61cf59dfaee05f17f6",
+      "prevBlockHash": "0000000000000000000081ac7ea68ccb121deb5c39e1c4e0f96d815859205fa6"
+    },
+    {
+      "height": 979474,
+      "blockHash": "000000000000000000010262452da8dbef3347ddc1fba93fa3282e33c10dbd53",
+      "prevBlockHash": "00000000000000000001d9ea94fd71f8acd7ddce5ae65f61cf59dfaee05f17f6"
+    },
+    {
+      "height": 979475,
+      "blockHash": "00000000000000000001308b9ff5435db5ea3f00642b02d543c4b7626b1997ac",
+      "prevBlockHash": "000000000000000000010262452da8dbef3347ddc1fba93fa3282e33c10dbd53"
+    },
+    {
+      "height": 979476,
+      "blockHash": "00000000000000000000b1ba915a28a5dba55af2aa4bfbd6ba5fb8145d1ad536",
+      "prevBlockHash": "00000000000000000001308b9ff5435db5ea3f00642b02d543c4b7626b1997ac"
+    },
+    {
+      "height": 979477,
+      "blockHash": "0000000000000000000195efa776728839d7e9cdada769c6cbfdb2a1d866db3e",
+      "prevBlockHash": "00000000000000000000b1ba915a28a5dba55af2aa4bfbd6ba5fb8145d1ad536"
+    },
+    {
+      "height": 979478,
+      "blockHash": "000000000000000000018df8f7c8635030b6fade145ede14d008b9b8a8bdc918",
+      "prevBlockHash": "0000000000000000000195efa776728839d7e9cdada769c6cbfdb2a1d866db3e"
     }
   ]
 }
